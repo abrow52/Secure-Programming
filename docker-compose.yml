@@ -4,8 +4,8 @@ services:
   web:
     build: .
     container_name: express_app
-    ports:
-      - "3000:3000"
+    expose:
+      - "3000"
     volumes:
       - .:/usr/src/app
       - /usr/src/app/node_modules
@@ -13,7 +13,7 @@ services:
       PORT: 3000
       SESSION_SECRET: ${SESSION_SECRET}
       NODE_ENV: production
-      COOKIE_SECURE: "false" #set to true when deployed over https
+      COOKIE_SECURE: "true" #set to true when deployed over https
       DB_HOST: db
       DB_PORT: 3306
       DB_USER: ${DB_USER}
@@ -42,6 +42,20 @@ services:
       timeout: 5s
       retries: 20
     restart: unless-stopped
+  caddy:
+    image: caddy:2-alpine
+    container_name: caddy_proxy
+    ports:
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - web
+    restart: unless-stopped
 
 volumes:
-  mysql_data:
+  mysql_data: 
+  caddy_data:
+  caddy_config:

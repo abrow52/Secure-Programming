@@ -1,0 +1,8 @@
+{
+    local_certs
+}
+
+https://localhost {
+    tls internal
+    reverse_proxy web:3000
+}
