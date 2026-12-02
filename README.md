@@ -21,6 +21,7 @@ Change the values of: DB_PASSWORD, MYSQL_ROOT_PASSWORD, and SESSION_SECRET
 
 ### Deployment
 In terminal type: docker compose up -d --build
+
 May need to run this command to execute caddy file: docker compose exec caddy caddy reload --config /etc/caddy/Caddyfile
 - If application doesn't run you may need to add root.crt to you browsers trusted certifications
 
